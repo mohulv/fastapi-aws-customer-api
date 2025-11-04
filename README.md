@@ -2,7 +2,7 @@
 
 A RESTful API built with FastAPI, deployed on AWS ECS, using DynamoDB for data storage, and API Gateway for external access. All infrastructure is managed with Terraform.
 
-## 📋 Table of Contents
+## Table of Contents
 
 - [Overview](#overview)
 - [Architecture](#architecture)
@@ -15,7 +15,7 @@ A RESTful API built with FastAPI, deployed on AWS ECS, using DynamoDB for data s
 - [Cost Management](#cost-management)
 - [Troubleshooting](#troubleshooting)
 
-## 🎯 Overview
+## Overview
 
 This project demonstrates a production-ready RESTful API with:
 - **FastAPI** for the API framework
@@ -26,7 +26,7 @@ This project demonstrates a production-ready RESTful API with:
 
 The API allows you to create customers with system-generated IDs and retrieve customer information by ID.
 
-## 🏗️ Architecture
+## Architecture
 
 ```
 ┌─────────────┐
@@ -62,18 +62,18 @@ The API allows you to create customers with system-generated IDs and retrieve cu
 5. **Security Groups**: Control network access to ECS tasks
 6. **CloudWatch Logs**: Centralized logging for the application
 
-## ✨ Features
+## Features
 
-- ✅ RESTful API with POST and GET endpoints
-- ✅ System-generated unique customer IDs (UUID)
-- ✅ API key authentication via API Gateway
-- ✅ Infrastructure as Code with Terraform
-- ✅ Multi-region deployment support
-- ✅ Scalable serverless architecture (Fargate)
-- ✅ Pay-per-request DynamoDB (cost-effective)
-- ✅ Health check endpoint for monitoring
+- RESTful API with POST and GET endpoints
+- System-generated unique customer IDs (UUID)
+- API key authentication via API Gateway
+- Infrastructure as Code with Terraform
+- Multi-region deployment support
+- Scalable serverless architecture (Fargate)
+- Pay-per-request DynamoDB (cost-effective)
+- Health check endpoint for monitoring
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 fastapi-aws/
@@ -99,7 +99,7 @@ fastapi-aws/
     └── restart-api.ps1      # Restart infrastructure
 ```
 
-## 🔧 Prerequisites
+## Prerequisites
 
 Before deploying, ensure you have:
 
@@ -130,7 +130,7 @@ Before deploying, ensure you have:
 
 5. **Python 3.11+** (for local development/testing)
 
-## 🚀 Quick Start
+## Quick Start
 
 ### 1. Clone and Navigate to Project
 ```bash
@@ -184,7 +184,7 @@ terraform output -raw api_key_value
 ### 7. Test the API
 See [API Documentation](#api-documentation) below.
 
-## 📚 Deployment Guide
+## Deployment Guide
 
 For detailed deployment instructions, see [DEPLOYMENT.md](DEPLOYMENT.md).
 
@@ -196,7 +196,7 @@ For detailed deployment instructions, see [DEPLOYMENT.md](DEPLOYMENT.md).
 5. Update API Gateway with task IP
 6. Test the API
 
-## 📖 API Documentation
+## API Documentation
 
 ### Base URL
 ```
@@ -281,7 +281,7 @@ curl -X GET https://YOUR_API_ID.execute-api.us-east-1.amazonaws.com/prod/custome
 5. For POST: Add header `Content-Type: application/json` and JSON body
 6. Click Send
 
-## 💰 Cost Management
+## Cost Management
 
 ### Stop Infrastructure (Save Costs)
 
@@ -297,23 +297,9 @@ Use the restart script:
 .\restart-api.ps1
 ```
 
-### Cost Breakdown
-
-**When Running:**
-- ECS Fargate: ~$0.04/hour (256 CPU, 512 MB RAM)
-- DynamoDB: Pay per request (~$0.25 per million requests)
-- API Gateway: Pay per request (~$3.50 per million requests)
-- CloudWatch Logs: ~$0.50 per GB ingested
-
-**When Stopped (desired_count = 0):**
-- ECS Fargate: $0 (no tasks running)
-- DynamoDB: Minimal storage cost
-- API Gateway: No cost (no requests)
-- **Estimated monthly cost when stopped: < $1/month**
-
 See [STOP_START_INSTRUCTIONS.md](STOP_START_INSTRUCTIONS.md) for detailed instructions.
 
-## 🔍 Troubleshooting
+## Troubleshooting
 
 ### API Returns 502/503 Errors
 - Check ECS task is running: `aws ecs list-tasks --cluster customer-api-cluster`
@@ -341,7 +327,7 @@ See [STOP_START_INSTRUCTIONS.md](STOP_START_INSTRUCTIONS.md) for detailed instru
 - Ensure API key header is set correctly
 - Check API Gateway stage is deployed
 
-## 🌍 Multi-Region Deployment
+## Multi-Region Deployment
 
 To deploy to a different AWS region:
 
@@ -363,7 +349,7 @@ To deploy to a different AWS region:
    terraform apply -var-file="us-west-2.auto.tfvars"
    ```
 
-## 📝 Code Documentation
+## Code Documentation
 
 ### main.py
 - FastAPI application with customer management endpoints
@@ -383,28 +369,13 @@ To deploy to a different AWS region:
 - Runs as non-root user for security
 - Exposes port 8080 for FastAPI
 
-## 🤝 Contributing
-
-This is a demonstration project. For improvements:
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Submit a pull request
-
-## 📄 License
+## License
 
 This project is provided as-is for demonstration purposes.
 
-## 🙏 Acknowledgments
-
-- FastAPI for the excellent web framework
-- AWS for cloud infrastructure
-- Terraform for Infrastructure as Code
-- The open-source community
-
 ---
 
-**Built with ❤️ for AWS Cloud demonstrations**
+**Built for AWS Cloud demonstrations**
 
 For interview/demo purposes, this project showcases:
 - RESTful API design
@@ -412,5 +383,6 @@ For interview/demo purposes, this project showcases:
 - Infrastructure as Code
 - Containerization
 - API security best practices
+
 
 
