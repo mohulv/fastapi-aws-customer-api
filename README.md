@@ -369,10 +369,6 @@ To deploy to a different AWS region:
 - Runs as non-root user for security
 - Exposes port 8080 for FastAPI
 
-## License
-
-This project is provided as-is for demonstration purposes.
-
 ---
 
 **Built for AWS Cloud demonstrations**
